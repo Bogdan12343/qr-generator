@@ -955,7 +955,7 @@ const API_CONFIG = {
     setActionStatus('Istoricul local a fost golit.', '');
   }
 
-  async function renderQrPreview() {
+  async function renderQrPreview({ track = true } = {}) {
     const token = ++renderToken;
     const result = buildPayload(state.preset, state.fields);
     const contrast = updateContrastBanner();
@@ -1033,6 +1033,10 @@ const API_CONFIG = {
 
       setExportButtonsEnabled(true);
 
+      if (track && typeof gtag === 'function') {
+        gtag('event', 'qr_generated');
+      }
+
       if (contrast && contrast.level === 'error') {
         el.mobileBarStatus.textContent = 'Contrast slab';
       } else if (contrast && contrast.level === 'warn') {
@@ -1065,6 +1069,9 @@ const API_CONFIG = {
       const blob = await canvasToPngBlob(canvas);
       const filename = buildExportFilename('png');
       triggerBlobDownload(blob, filename);
+      if (typeof gtag === 'function') {
+        gtag('event', 'qr_downloaded');
+      }
       addCurrentToHistory();
       setActionStatus(`PNG descărcat (${state.style.exportSize}×${state.style.exportSize} px).`, 'ok');
     } catch {
@@ -1084,6 +1091,9 @@ const API_CONFIG = {
       const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
       const filename = buildExportFilename('svg');
       triggerBlobDownload(blob, filename);
+      if (typeof gtag === 'function') {
+        gtag('event', 'qr_downloaded');
+      }
       addCurrentToHistory();
       setActionStatus('SVG vectorial descărcat.', 'ok');
     } catch {
@@ -1324,7 +1334,7 @@ const API_CONFIG = {
     syncFormFromState();
     renderHistory();
     bindEvents();
-    renderQrPreview();
+    renderQrPreview({ track: false });
   }
 
   if (document.readyState === 'loading') {
