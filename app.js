@@ -1,6 +1,26 @@
-/* ============================================================================
- * 1. API_CONFIG — Pregătire Faza 2 (endpoint Node.js + Express pentru QR dinamic)
- * ============================================================================ */
+const MONETIZATION_CONFIG = {
+  heading: 'Next steps',
+  disclosure: 'Links below may be affiliate links or resources I created.',
+  items: [
+    {
+      badge: 'Resources & guides',
+      title: "The AI-Assisted Web Developer's Prompt & Workflow Kit",
+      description:
+        'Practical workflows and tested prompts for faster web development — alongside The Complete Web Development Engineering Playbook.',
+      ctaLabel: 'Browse guides (Gumroad / Paddle)',
+      url: 'https://gumroad.com/', // Replace with your exact Gumroad or Paddle link
+    },
+    {
+      badge: 'Services & portfolio',
+      title: 'Mobile website & digital menu for your business',
+      description:
+        'Need a fast digital menu, a clean mobile landing page, or dynamic QR codes with analytics? View examples and request a quote.',
+      ctaLabel: 'View portfolio',
+      url: 'https://example-portfolio.com/', // Replace with your portfolio / contact link
+    },
+  ],
+};
+
 const API_CONFIG = {
   enabled: false,
   endpoint: '/api/qr',
@@ -10,9 +30,6 @@ const API_CONFIG = {
 (() => {
   'use strict';
 
-  /* ==========================================================================
-   * 2. Constante & stare aplicație
-   * ========================================================================== */
   const HISTORY_KEY = 'qr_local_biz_history_v1';
   const HISTORY_LIMIT = 8;
   const FALLBACK_CDN_URL = 'https://unpkg.com/qrcode-generator@1.4.4/qrcode.js';
@@ -20,7 +37,7 @@ const API_CONFIG = {
   const DEFAULT_BG = '#ffffff';
 
   const PRESETS = {
-    menu: 'Meniu / Link',
+    menu: 'Link / Menu',
     wifi: 'Wi-Fi',
     instagram: 'Instagram',
     whatsapp: 'WhatsApp',
@@ -31,7 +48,7 @@ const API_CONFIG = {
     preset: 'menu',
     label: '',
     fields: {
-      menu: { url: 'https://cafeneaua-ta.ro/meniu' },
+      menu: { url: 'https://yourcafe.com/menu' },
       wifi: { ssid: '', security: 'WPA', password: '', hidden: false },
       instagram: { handle: '' },
       whatsapp: { phone: '', message: '' },
@@ -57,9 +74,6 @@ const API_CONFIG = {
   let debounceTimer = null;
   let renderToken = 0;
 
-  /* ==========================================================================
-   * 4. Validare & constructori de payload (funcții pure)
-   * ========================================================================== */
   function isValidHex(value) {
     return /^#[0-9a-fA-F]{6}$/.test(String(value || '').trim());
   }
@@ -78,15 +92,15 @@ const API_CONFIG = {
   function isSafeHttpUrl(raw) {
     const trimmed = String(raw || '').trim();
     if (!trimmed) {
-      return { valid: false, url: null, error: 'Introdu un URL valid.' };
+      return { valid: false, url: null, error: 'Enter a valid URL.' };
     }
 
-    // Respinge explicit scheme periculoase înainte de autocompletare
+    // Explicitly reject dangerous schemes before prepending https://
     if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed) && !/^https?:\/\//i.test(trimmed)) {
       return {
         valid: false,
         url: null,
-        error: 'Sunt permise doar linkuri care încep cu http:// sau https://.',
+        error: 'Only links starting with http:// or https:// are allowed.',
       };
     }
 
@@ -98,14 +112,14 @@ const API_CONFIG = {
         return {
           valid: false,
           url: null,
-          error: 'Sunt permise doar linkuri http:// sau https://.',
+          error: 'Only http:// and https:// links are allowed.',
         };
       }
       if (!parsed.hostname || (!parsed.hostname.includes('.') && parsed.hostname !== 'localhost')) {
         return {
           valid: false,
           url: null,
-          error: 'Introdu un domeniu valid (ex. cafeneaua-ta.ro/meniu).',
+          error: 'Enter a valid domain (e.g. yourcafe.com/menu).',
         };
       }
       return { valid: true, url: parsed, error: '' };
@@ -113,7 +127,7 @@ const API_CONFIG = {
       return {
         valid: false,
         url: null,
-        error: 'Adresa URL nu este validă.',
+        error: 'Please enter a valid URL.',
       };
     }
   }
@@ -152,7 +166,7 @@ const API_CONFIG = {
     if (preset === 'menu') {
       const check = isSafeHttpUrl(fields.menu.url);
       if (!check.valid) {
-        return { valid: false, payload: '', error: check.error, defaultLabel: 'Meniu / Link' };
+        return { valid: false, payload: '', error: check.error, defaultLabel: 'Link / Menu' };
       }
       const pathPart = check.url.pathname === '/' ? '' : check.url.pathname.slice(0, 24);
       return {
@@ -175,7 +189,7 @@ const API_CONFIG = {
         return {
           valid: false,
           payload: '',
-          error: 'Introdu numele rețelei Wi-Fi (SSID).',
+          error: 'Enter the Wi-Fi network name (SSID).',
           defaultLabel: 'Wi-Fi',
         };
       }
@@ -184,7 +198,7 @@ const API_CONFIG = {
         return {
           valid: false,
           payload: '',
-          error: 'Introdu parola rețelei sau alege „Fără parolă (None)”.',
+          error: 'Enter the network password or choose "No password (None)".',
           defaultLabel: `Wi-Fi: ${ssid}`,
         };
       }
@@ -208,7 +222,7 @@ const API_CONFIG = {
         return {
           valid: false,
           payload: '',
-          error: 'Introdu numele de utilizator sau linkul de Instagram.',
+          error: 'Enter an Instagram username or profile URL.',
           defaultLabel: 'Instagram',
         };
       }
@@ -222,7 +236,7 @@ const API_CONFIG = {
         return {
           valid: false,
           payload: '',
-          error: 'Nume de utilizator Instagram invalid (folosește litere, cifre, . sau _).',
+          error: 'Invalid Instagram username (use letters, numbers, . or _).',
           defaultLabel: 'Instagram',
         };
       }
@@ -247,7 +261,7 @@ const API_CONFIG = {
         return {
           valid: false,
           payload: '',
-          error: 'Introdu numărul de telefon WhatsApp cu prefixul țării (ex. +40 712 345 678).',
+          error: 'Enter a WhatsApp phone number with country code (e.g. +1 555 234 5678).',
           defaultLabel: 'WhatsApp',
         };
       }
@@ -256,7 +270,7 @@ const API_CONFIG = {
         return {
           valid: false,
           payload: '',
-          error: 'Numărul de telefon trebuie să aibă între 7 și 15 cifre.',
+          error: 'Phone number must contain between 7 and 15 digits.',
           defaultLabel: 'WhatsApp',
         };
       }
@@ -284,7 +298,7 @@ const API_CONFIG = {
         return {
           valid: false,
           payload: '',
-          error: 'Completează cel puțin un parametru UTM (ex. utm_source).',
+          error: 'Fill in at least one UTM parameter (e.g. utm_source).',
           defaultLabel: 'UTM Link',
         };
       }
@@ -301,7 +315,7 @@ const API_CONFIG = {
       };
     }
 
-    return { valid: false, payload: '', error: 'Preset necunoscut.', defaultLabel: 'Cod QR' };
+    return { valid: false, payload: '', error: 'Unknown preset.', defaultLabel: 'QR Code' };
   }
 
   function hexToLinearChannel(channelByte) {
@@ -335,19 +349,19 @@ const API_CONFIG = {
         level: 'error',
         isInverted,
         lowMargin,
-        message: `Contrast insuficient (${ratio.toFixed(1)}:1). Codul QR riscă să nu fie scanat — alege culori mai contrastante.`,
+        message: `Insufficient contrast (${ratio.toFixed(1)}:1). This QR code may not scan — pick colors with higher contrast.`,
       };
     }
 
     const warnings = [];
     if (ratio < 4.5) {
-      warnings.push(`contrast moderat (${ratio.toFixed(1)}:1; recomandat ≥ 4.5:1)`);
+      warnings.push(`moderate contrast (${ratio.toFixed(1)}:1; recommended ≥ 4.5:1)`);
     }
     if (isInverted) {
-      warnings.push('culori inversate (unele camere mai vechi scanează mai greu QR deschis pe fundal închis)');
+      warnings.push('inverted colors (some older cameras struggle with light-on-dark QR codes)');
     }
     if (lowMargin) {
-      warnings.push('margine mică (recomandat minimum 2–4 module pentru scanare sigură)');
+      warnings.push('narrow quiet zone (at least 2–4 modules recommended for reliable scanning)');
     }
 
     if (warnings.length > 0) {
@@ -356,7 +370,7 @@ const API_CONFIG = {
         level: 'warn',
         isInverted,
         lowMargin,
-        message: `Atenție la scanare: ${warnings.join('; ')}.`,
+        message: `Scan notice: ${warnings.join('; ')}.`,
       };
     }
 
@@ -365,13 +379,10 @@ const API_CONFIG = {
       level: 'ok',
       isInverted,
       lowMargin,
-      message: `Contrast bun (${ratio.toFixed(1)}:1) — codul este ușor de scanat.`,
+      message: `Good contrast (${ratio.toFixed(1)}:1) — easy to scan.`,
     };
   }
 
-  /* ==========================================================================
-   * 5. Adaptor Faza 2 (POST /api/qr pentru QR-uri dinamice)
-   * ========================================================================== */
   async function resolveQrPayload(payloadObj, stateSnapshot) {
     if (!API_CONFIG.enabled) {
       return {
@@ -412,7 +423,7 @@ const API_CONFIG = {
           shortId: typeof data.id === 'string' ? data.id : null,
         };
       }
-      throw new Error('Răspuns API invalid.');
+      throw new Error('Invalid API response.');
     } catch {
       return {
         mode: 'static',
@@ -425,9 +436,6 @@ const API_CONFIG = {
     }
   }
 
-  /* ==========================================================================
-   * 6. Motor QR (UTF-8) & funcții de export
-   * ========================================================================== */
   function utf8ToBytes(str) {
     if (typeof TextEncoder === 'function') {
       return Array.from(new TextEncoder().encode(str));
@@ -605,7 +613,7 @@ const API_CONFIG = {
           if (blob) {
             resolve(blob);
           } else {
-            reject(new Error('Nu s-a putut genera PNG.'));
+            reject(new Error('Could not generate PNG image.'));
           }
         }, 'image/png');
         return;
@@ -624,9 +632,6 @@ const API_CONFIG = {
     });
   }
 
-  /* ==========================================================================
-   * 7. Stocare locală (istoric ultimelor 8 coduri)
-   * ========================================================================== */
   function cloneData(obj) {
     return JSON.parse(JSON.stringify(obj));
   }
@@ -658,7 +663,7 @@ const API_CONFIG = {
     try {
       localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, HISTORY_LIMIT)));
     } catch {
-      // Ignoră erorile de cotă sau mod privat restricționat
+
     }
   }
 
@@ -692,9 +697,6 @@ const API_CONFIG = {
     renderHistory();
   }
 
-  /* ==========================================================================
-   * 8. Referințe DOM
-   * ========================================================================== */
   const el = {
     editorSection: document.getElementById('editor-section'),
     previewSection: document.getElementById('preview-section'),
@@ -741,6 +743,10 @@ const API_CONFIG = {
     saveHistoryBtn: document.getElementById('save-history-btn'),
     actionStatus: document.getElementById('action-status'),
 
+    nextStepHeading: document.getElementById('next-step-heading'),
+    monetizationList: document.getElementById('monetization-list'),
+    monetizationDisclosure: document.getElementById('monetization-disclosure'),
+
     historyCount: document.getElementById('history-count'),
     clearHistoryBtn: document.getElementById('clear-history-btn'),
     historyEmpty: document.getElementById('history-empty'),
@@ -752,14 +758,54 @@ const API_CONFIG = {
     mobilePngBtn: document.getElementById('mobile-png-btn'),
   };
 
-  /* ==========================================================================
-   * 9. Randare UI (strict DOM APIs & textContent — zero innerHTML)
-   * ========================================================================== */
+  function trackEvent(eventName, params = {}) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params);
+    }
+  }
+
   function setActionStatus(message, tone) {
     el.actionStatus.textContent = message || '';
     el.actionStatus.classList.remove('is-ok', 'is-error');
     if (tone === 'ok') el.actionStatus.classList.add('is-ok');
     if (tone === 'error') el.actionStatus.classList.add('is-error');
+  }
+
+  function renderMonetization() {
+    if (!el.nextStepHeading || !el.monetizationList || !el.monetizationDisclosure) return;
+    el.nextStepHeading.textContent = MONETIZATION_CONFIG.heading || 'Next steps';
+    el.monetizationDisclosure.textContent = MONETIZATION_CONFIG.disclosure || '';
+    el.monetizationList.replaceChildren();
+
+    MONETIZATION_CONFIG.items.forEach((item) => {
+      const urlCheck = isSafeHttpUrl(item.url);
+      if (!urlCheck.valid) return;
+
+      const card = document.createElement('div');
+      card.className = 'next-step-item';
+
+      const badge = document.createElement('p');
+      badge.className = 'next-step-badge';
+      badge.textContent = item.badge;
+
+      const title = document.createElement('h3');
+      title.className = 'next-step-item-title';
+      title.textContent = item.title;
+
+      const desc = document.createElement('p');
+      desc.className = 'next-step-desc';
+      desc.textContent = item.description;
+
+      const link = document.createElement('a');
+      link.className = 'next-step-link';
+      link.href = urlCheck.url.toString();
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = `${item.ctaLabel} →`;
+
+      card.append(badge, title, desc, link);
+      el.monetizationList.appendChild(card);
+    });
   }
 
   function syncFormFromState() {
@@ -802,19 +848,19 @@ const API_CONFIG = {
 
   function formatMarginLabel(value) {
     const n = Number(value);
-    if (n === 1) return '1 modul';
-    return `${n} module`;
+    if (n === 1) return '1 module';
+    return `${n} modules`;
   }
 
   function updateExportButtonLabel() {
-    el.downloadPngBtn.textContent = `Descarcă PNG (${state.style.exportSize}px)`;
+    el.downloadPngBtn.textContent = `Download PNG (${state.style.exportSize}px)`;
   }
 
   function updateWifiPasswordState() {
     const isNoPass = state.fields.wifi.security === 'nopass';
     el.wifiPassword.disabled = isNoPass;
     el.toggleWifiPass.disabled = isNoPass;
-    el.wifiPassword.placeholder = isNoPass ? 'Nu este necesară parolă' : 'Parola Wi-Fi';
+    el.wifiPassword.placeholder = isNoPass ? 'No password needed' : 'Wi-Fi password';
   }
 
   function setExportButtonsEnabled(enabled) {
@@ -859,7 +905,7 @@ const API_CONFIG = {
 
   function formatTimestamp(isoString) {
     try {
-      return new Intl.DateTimeFormat('ro-RO', {
+      return new Intl.DateTimeFormat('en-US', {
         day: '2-digit',
         month: 'short',
         hour: '2-digit',
@@ -912,13 +958,13 @@ const API_CONFIG = {
       const reloadBtn = document.createElement('button');
       reloadBtn.type = 'button';
       reloadBtn.className = 'btn btn-secondary';
-      reloadBtn.textContent = 'Reîncarcă';
+      reloadBtn.textContent = 'Reload';
       reloadBtn.addEventListener('click', () => reloadHistoryItem(item.id));
 
       const deleteBtn = document.createElement('button');
       deleteBtn.type = 'button';
       deleteBtn.className = 'btn btn-ghost';
-      deleteBtn.textContent = 'Șterge';
+      deleteBtn.textContent = 'Delete';
       deleteBtn.addEventListener('click', () => deleteHistoryItem(item.id));
 
       actions.append(reloadBtn, deleteBtn);
@@ -936,7 +982,7 @@ const API_CONFIG = {
     state.fields = cloneData(found.fields);
     state.style = cloneData(found.style);
     syncFormFromState();
-    setActionStatus('Configurația a fost reîncărcată din istoric.', 'ok');
+    setActionStatus('Configuration reloaded from history.', 'ok');
     renderQrPreview();
     el.editorSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -945,17 +991,17 @@ const API_CONFIG = {
     state.history = state.history.filter((item) => item.id !== id);
     saveHistory(state.history);
     renderHistory();
-    setActionStatus('Elementul a fost șters din istoric.', '');
+    setActionStatus('Item removed from history.', '');
   }
 
   function clearHistory() {
     state.history = [];
     saveHistory(state.history);
     renderHistory();
-    setActionStatus('Istoricul local a fost golit.', '');
+    setActionStatus('Local history cleared.', '');
   }
 
-  async function renderQrPreview({ track = true } = {}) {
+  async function renderQrPreview() {
     const token = ++renderToken;
     const result = buildPayload(state.preset, state.fields);
     const contrast = updateContrastBanner();
@@ -971,7 +1017,7 @@ const API_CONFIG = {
       el.payloadPreview.textContent = '—';
       el.copyPayloadBtn.disabled = true;
       setExportButtonsEnabled(false);
-      el.mobileBarStatus.textContent = 'Incomplet';
+      el.mobileBarStatus.textContent = 'Incomplete';
       showFallbackMessage(result.error);
       return;
     }
@@ -999,9 +1045,9 @@ const API_CONFIG = {
     if (!libReady) {
       state.currentMatrix = null;
       setExportButtonsEnabled(false);
-      el.mobileBarStatus.textContent = 'Offline (fără CDN)';
+      el.mobileBarStatus.textContent = 'Offline (no CDN)';
       showFallbackMessage(
-        'Ești offline sau librăria QR nu s-a putut încărca de pe CDN. Textul codificat rămâne disponibil mai jos pentru copiere.'
+        'You are offline or the QR library could not be loaded from the CDN. Your encoded text is still available below to copy.'
       );
       return;
     }
@@ -1014,7 +1060,7 @@ const API_CONFIG = {
       el.qrCanvas.hidden = false;
       el.qrCanvas.setAttribute(
         'aria-label',
-        `Cod QR pentru ${state.label || result.defaultLabel}`
+        `QR code for ${state.label || result.defaultLabel}`
       );
 
       drawMatrixToCanvas(el.qrCanvas, matrix, {
@@ -1033,23 +1079,19 @@ const API_CONFIG = {
 
       setExportButtonsEnabled(true);
 
-      if (track && typeof gtag === 'function') {
-        gtag('event', 'qr_generated');
-      }
-
       if (contrast && contrast.level === 'error') {
-        el.mobileBarStatus.textContent = 'Contrast slab';
+        el.mobileBarStatus.textContent = 'Low contrast';
       } else if (contrast && contrast.level === 'warn') {
-        el.mobileBarStatus.textContent = 'Verifică contrast';
+        el.mobileBarStatus.textContent = 'Check contrast';
       } else {
-        el.mobileBarStatus.textContent = 'QR activ';
+        el.mobileBarStatus.textContent = 'QR ready';
       }
     } catch {
       state.currentMatrix = null;
       setExportButtonsEnabled(false);
-      el.mobileBarStatus.textContent = 'Text prea lung';
+      el.mobileBarStatus.textContent = 'Text too long';
       showFallbackMessage(
-        'Textul introdus este prea lung pentru nivelul de corecție selectat. Scurtează mesajul sau alege nivelul L.'
+        'The entered text is too long for the selected error correction level. Shorten it or switch to level L.'
       );
     }
   }
@@ -1059,9 +1101,6 @@ const API_CONFIG = {
     debounceTimer = setTimeout(renderQrPreview, 80);
   }
 
-  /* ==========================================================================
-   * 10. Acțiuni export & clipboard
-   * ========================================================================== */
   async function handleDownloadPng() {
     if (!state.currentMatrix) return;
     try {
@@ -1069,13 +1108,15 @@ const API_CONFIG = {
       const blob = await canvasToPngBlob(canvas);
       const filename = buildExportFilename('png');
       triggerBlobDownload(blob, filename);
-      if (typeof gtag === 'function') {
-        gtag('event', 'qr_downloaded');
-      }
+      trackEvent('qr_download', {
+        file_format: 'png',
+        qr_type: state.preset,
+        export_size: state.style.exportSize,
+      });
       addCurrentToHistory();
-      setActionStatus(`PNG descărcat (${state.style.exportSize}×${state.style.exportSize} px).`, 'ok');
+      setActionStatus(`PNG downloaded (${state.style.exportSize}×${state.style.exportSize} px).`, 'ok');
     } catch {
-      setActionStatus('Nu s-a putut exporta fișierul PNG. Încearcă din nou.', 'error');
+      setActionStatus('Could not export the PNG file. Please try again.', 'error');
     }
   }
 
@@ -1091,13 +1132,15 @@ const API_CONFIG = {
       const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
       const filename = buildExportFilename('svg');
       triggerBlobDownload(blob, filename);
-      if (typeof gtag === 'function') {
-        gtag('event', 'qr_downloaded');
-      }
+      trackEvent('qr_download', {
+        file_format: 'svg',
+        qr_type: state.preset,
+        export_size: state.style.exportSize,
+      });
       addCurrentToHistory();
-      setActionStatus('SVG vectorial descărcat.', 'ok');
+      setActionStatus('Vector SVG downloaded.', 'ok');
     } catch {
-      setActionStatus('Exportul SVG nu este disponibil momentan.', 'error');
+      setActionStatus('SVG export is unavailable right now.', 'error');
     }
   }
 
@@ -1112,7 +1155,7 @@ const API_CONFIG = {
 
     if (!canCopyImage) {
       setActionStatus(
-        'Copierea imaginii nu este suportată în acest browser sau fără HTTPS. Folosește „Descarcă PNG” pentru salvare.',
+        'Copying images is not supported in this browser or without HTTPS. Use "Download PNG" to save it.',
         'error'
       );
       return;
@@ -1122,10 +1165,14 @@ const API_CONFIG = {
       const canvas = renderExportCanvas(state.style.exportSize);
       const blob = await canvasToPngBlob(canvas);
       await navigator.clipboard.write([new window.ClipboardItem({ 'image/png': blob })]);
-      setActionStatus('Imaginea QR a fost copiată în clipboard.', 'ok');
+      trackEvent('qr_copy', {
+        copy_type: 'image',
+        qr_type: state.preset,
+      });
+      setActionStatus('QR image copied to clipboard.', 'ok');
     } catch {
       setActionStatus(
-        'Browserul a blocat copierea imaginii în clipboard. Folosește butonul „Descarcă PNG”.',
+        'Your browser blocked copying the image. Use the "Download PNG" button instead.',
         'error'
       );
     }
@@ -1135,22 +1182,23 @@ const API_CONFIG = {
     if (!state.currentPayload) return;
     if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
       setActionStatus(
-        'Copierea automată nu este disponibilă în acest context. Selectează manual textul din caseta de mai sus.',
+        'Automatic copying is unavailable here. Please select the text manually above.',
         'error'
       );
       return;
     }
     try {
       await navigator.clipboard.writeText(state.currentPayload);
-      setActionStatus('Textul codificat a fost copiat.', 'ok');
+      trackEvent('qr_copy', {
+        copy_type: 'payload',
+        qr_type: state.preset,
+      });
+      setActionStatus('Encoded text copied to clipboard.', 'ok');
     } catch {
-      setActionStatus('Nu s-a putut copia textul. Selectează-l manual din caseta de previzualizare.', 'error');
+      setActionStatus('Could not copy the text. Please select it manually from the preview box.', 'error');
     }
   }
 
-  /* ==========================================================================
-   * 11. Legare evenimente & inițializare
-   * ========================================================================== */
   function bindEvents() {
     el.qrForm.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -1192,9 +1240,9 @@ const API_CONFIG = {
     el.toggleWifiPass.addEventListener('click', () => {
       const showing = el.wifiPassword.type === 'text';
       el.wifiPassword.type = showing ? 'password' : 'text';
-      el.toggleWifiPass.textContent = showing ? 'Arată' : 'Ascunde';
+      el.toggleWifiPass.textContent = showing ? 'Show' : 'Hide';
       el.toggleWifiPass.setAttribute('aria-pressed', showing ? 'false' : 'true');
-      el.toggleWifiPass.setAttribute('aria-label', showing ? 'Afișează parola' : 'Ascunde parola');
+      el.toggleWifiPass.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
     });
 
     el.wifiHidden.addEventListener('change', () => {
@@ -1241,7 +1289,6 @@ const API_CONFIG = {
       state.label = el.entryLabel.value;
     });
 
-    // Culori sincronizate picker <-> hex
     el.fgColor.addEventListener('input', () => {
       state.style.fgColor = el.fgColor.value.toLowerCase();
       el.fgHex.value = state.style.fgColor;
@@ -1318,7 +1365,7 @@ const API_CONFIG = {
     el.copyPayloadBtn.addEventListener('click', handleCopyPayload);
     el.saveHistoryBtn.addEventListener('click', () => {
       addCurrentToHistory();
-      setActionStatus('Codul QR a fost salvat în istoricul local.', 'ok');
+      setActionStatus('QR code saved to local history.', 'ok');
     });
 
     el.clearHistoryBtn.addEventListener('click', clearHistory);
@@ -1331,10 +1378,11 @@ const API_CONFIG = {
 
   function init() {
     state.history = loadHistory();
+    renderMonetization();
     syncFormFromState();
     renderHistory();
     bindEvents();
-    renderQrPreview({ track: false });
+    renderQrPreview();
   }
 
   if (document.readyState === 'loading') {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="en">
 <head>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KVT888JZ"></script>
   <script>
@@ -16,9 +16,36 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QR Local — Generator de coduri QR pentru afaceri locale</title>
-  <meta name="description" content="Generator minimalist de coduri QR pentru meniuri digitale, Wi-Fi, Instagram, WhatsApp și linkuri UTM. Optimisat pentru mobil, cu export PNG/SVG și verificare de contrast.">
+  <title>QR Local — Free QR Code Generator (Instant, No Sign-Up)</title>
+  <meta name="description" content="Free instant QR code generator that runs locally in your browser with no sign-up. Create PNG &amp; SVG QR codes for links, Wi-Fi, WhatsApp, Instagram, and UTM.">
+  <link rel="canonical" href="https://qrlocal.online/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="QR Local">
+  <meta property="og:url" content="https://qrlocal.online/">
+  <meta property="og:title" content="QR Local — Free Instant QR Code Generator">
+  <meta property="og:description" content="Create scannable PNG &amp; SVG QR codes for menus, links, Wi-Fi, Instagram, WhatsApp, and UTM campaigns. Free, instant, no sign-up — runs locally in your browser.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="QR Local — Free Instant QR Code Generator">
+  <meta name="twitter:description" content="Create scannable PNG &amp; SVG QR codes for links, Wi-Fi, Instagram, WhatsApp, and UTM. Free, instant, no sign-up — runs locally in your browser.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "QR Local",
+      "url": "https://qrlocal.online/",
+      "inLanguage": "en",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "description": "Free instant QR code generator that runs locally in your browser with no sign-up. Create PNG and SVG QR codes for links, menus, Wi-Fi, Instagram, WhatsApp, and UTM campaigns.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3205087745000577"
        crossorigin="anonymous"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,34 +56,34 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Sari la conținut</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#main-content">
         <span class="brand-name">QR Local</span>
-        <span class="brand-tagline">Pentru afaceri locale</span>
+        <span class="brand-tagline">Instant, private QR codes</span>
       </a>
-      <nav class="site-nav" aria-label="Navigație principală">
+      <nav class="site-nav" aria-label="Main navigation">
         <a class="nav-link" href="#editor-section">Generator</a>
-        <a class="nav-link" href="#preview-section">Previzualizare</a>
-        <a class="nav-link" href="#history-section">Istoric</a>
+        <a class="nav-link" href="#preview-section">Preview</a>
+        <a class="nav-link" href="#history-section">History</a>
       </nav>
     </div>
   </header>
 
   <main id="main-content" class="container main-content">
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Coduri QR curate pentru afaceri locale</h1>
-      <p class="hero-lead">Creează în câteva secunde coduri scanabile pentru meniu, Wi-Fi, Instagram, WhatsApp sau campanii UTM, direct din browser.</p>
+      <h1 id="hero-title">Instant, clean QR codes in your browser</h1>
+      <p class="hero-lead">Create scannable QR codes in seconds for links, menus, Wi-Fi, Instagram, WhatsApp, or UTM campaigns. Free, no sign-up — everything runs locally in your browser.</p>
     </section>
 
     <div class="workspace-grid">
-      <section id="editor-section" class="editor-column" aria-label="Configurare cod QR">
+      <section id="editor-section" class="editor-column" aria-label="QR code configuration">
         <div class="card">
-          <p class="step-label">01 · Tip cod QR</p>
-          <div class="preset-group" role="group" aria-label="Preseturi rapide">
-            <button type="button" class="preset-btn" data-preset="menu" aria-pressed="true">Meniu / Link</button>
+          <p class="step-label">01 · QR Code Type</p>
+          <div class="preset-group" role="group" aria-label="Quick presets">
+            <button type="button" class="preset-btn" data-preset="menu" aria-pressed="true">Link / Menu</button>
             <button type="button" class="preset-btn" data-preset="wifi" aria-pressed="false">Wi-Fi</button>
             <button type="button" class="preset-btn" data-preset="instagram" aria-pressed="false">Instagram</button>
             <button type="button" class="preset-btn" data-preset="whatsapp" aria-pressed="false">WhatsApp</button>
@@ -65,90 +92,90 @@
         </div>
 
         <div class="card">
-          <p class="step-label">02 · Conținut</p>
+          <p class="step-label">02 · Content</p>
           <form id="qr-form" novalidate>
             <div class="preset-fields" data-fields="menu">
               <div class="field">
-                <label for="menu-url">URL destinație</label>
-                <input id="menu-url" name="menuUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://cafeneaua-ta.ro/meniu" value="https://cafeneaua-ta.ro/meniu">
-                <p class="field-hint">Adresa paginii de meniu, rezervare, Google Reviews sau site.</p>
+                <label for="menu-url">Destination URL</label>
+                <input id="menu-url" name="menuUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://yourcafe.com/menu" value="https://yourcafe.com/menu">
+                <p class="field-hint">Link to your digital menu, booking page, Google Reviews, or website.</p>
               </div>
             </div>
 
             <div class="preset-fields" data-fields="wifi" hidden>
               <div class="field">
-                <label for="wifi-ssid">Nume rețea (SSID)</label>
-                <input id="wifi-ssid" name="wifiSsid" type="text" autocomplete="off" placeholder="ex. Cafenea_Oaspeti">
+                <label for="wifi-ssid">Network name (SSID)</label>
+                <input id="wifi-ssid" name="wifiSsid" type="text" autocomplete="off" placeholder="e.g. Cafe_Guest">
               </div>
               <div class="field-row">
                 <div class="field">
-                  <label for="wifi-security">Securitate</label>
+                  <label for="wifi-security">Security</label>
                   <select id="wifi-security" name="wifiSecurity">
                     <option value="WPA">WPA / WPA2</option>
                     <option value="WEP">WEP</option>
-                    <option value="nopass">Fără parolă (None)</option>
+                    <option value="nopass">No password (None)</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="wifi-password">Parolă</label>
+                  <label for="wifi-password">Password</label>
                   <div class="password-wrap">
-                    <input id="wifi-password" name="wifiPassword" type="password" autocomplete="new-password" placeholder="Parola Wi-Fi">
-                    <button id="toggle-wifi-pass" class="btn-inline" type="button" aria-pressed="false" aria-label="Afișează parola">Arată</button>
+                    <input id="wifi-password" name="wifiPassword" type="password" autocomplete="new-password" placeholder="Wi-Fi password">
+                    <button id="toggle-wifi-pass" class="btn-inline" type="button" aria-pressed="false" aria-label="Show password">Show</button>
                   </div>
                 </div>
               </div>
               <label class="toggle-row" for="wifi-hidden">
                 <input id="wifi-hidden" name="wifiHidden" type="checkbox">
-                <span>Rețea ascunsă</span>
+                <span>Hidden network</span>
               </label>
             </div>
 
             <div class="preset-fields" data-fields="instagram" hidden>
               <div class="field">
-                <label for="ig-handle">Utilizator sau link Instagram</label>
-                <input id="ig-handle" name="igHandle" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@cafenea.locala">
-                <p class="field-hint">Acceptă formatul <code>@nume</code>, <code>nume</code> sau linkul complet către profil.</p>
+                <label for="ig-handle">Instagram username or URL</label>
+                <input id="ig-handle" name="igHandle" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@yourlocalcafe">
+                <p class="field-hint">Accepts <code>@username</code>, <code>username</code>, or a full profile URL.</p>
               </div>
             </div>
 
             <div class="preset-fields" data-fields="whatsapp" hidden>
               <div class="field">
-                <label for="wa-phone">Număr telefon cu prefix</label>
-                <input id="wa-phone" name="waPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+40 712 345 678">
-                <p class="field-hint">Include prefixul țării (ex. +40 pentru România).</p>
+                <label for="wa-phone">Phone number with country code</label>
+                <input id="wa-phone" name="waPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 555 234 5678">
+                <p class="field-hint">Include the country code (e.g. +1 for US, +44 for UK).</p>
               </div>
               <div class="field">
-                <label for="wa-message">Mesaj precompletat (opțional)</label>
-                <textarea id="wa-message" name="waMessage" rows="3" placeholder="Bună! Doresc să fac o rezervare pentru..."></textarea>
+                <label for="wa-message">Pre-filled message (optional)</label>
+                <textarea id="wa-message" name="waMessage" rows="3" placeholder="Hi! I'd like to book a table for..."></textarea>
               </div>
             </div>
 
             <div class="preset-fields" data-fields="utm" hidden>
               <div class="field">
-                <label for="utm-url">URL de bază</label>
-                <input id="utm-url" name="utmUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://cafeneaua-ta.ro/oferta">
+                <label for="utm-url">Base URL</label>
+                <input id="utm-url" name="utmUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://yourcafe.com/offer">
               </div>
               <div class="field-row">
                 <div class="field">
-                  <label for="utm-source">Sursă (<code>utm_source</code>)</label>
-                  <input id="utm-source" name="utmSource" type="text" autocomplete="off" autocapitalize="none" placeholder="masa_qr">
+                  <label for="utm-source">Source (<code>utm_source</code>)</label>
+                  <input id="utm-source" name="utmSource" type="text" autocomplete="off" autocapitalize="none" placeholder="table_qr">
                 </div>
                 <div class="field">
-                  <label for="utm-medium">Mediu (<code>utm_medium</code>)</label>
+                  <label for="utm-medium">Medium (<code>utm_medium</code>)</label>
                   <input id="utm-medium" name="utmMedium" type="text" autocomplete="off" autocapitalize="none" placeholder="print">
                 </div>
               </div>
               <div class="field">
-                <label for="utm-campaign">Campanie (<code>utm_campaign</code>)</label>
-                <input id="utm-campaign" name="utmCampaign" type="text" autocomplete="off" autocapitalize="none" placeholder="meniu_vara">
+                <label for="utm-campaign">Campaign (<code>utm_campaign</code>)</label>
+                <input id="utm-campaign" name="utmCampaign" type="text" autocomplete="off" autocapitalize="none" placeholder="summer_menu">
               </div>
             </div>
 
             <div class="divider"></div>
 
             <div class="field">
-              <label for="entry-label">Etichetă istoric (opțional)</label>
-              <input id="entry-label" name="entryLabel" type="text" maxlength="60" placeholder="ex. Meniu terasă">
+              <label for="entry-label">History label (optional)</label>
+              <input id="entry-label" name="entryLabel" type="text" maxlength="60" placeholder="e.g. Patio menu">
             </div>
 
             <p id="form-error" class="form-error" role="alert" hidden></p>
@@ -157,39 +184,39 @@
 
         <div class="card">
           <div class="card-head-row">
-            <p class="step-label">03 · Aspect &amp; export</p>
-            <button id="reset-colors-btn" class="btn btn-ghost" type="button">Resetează culorile</button>
+            <p class="step-label">03 · Style &amp; Export</p>
+            <button id="reset-colors-btn" class="btn btn-ghost" type="button">Reset colors</button>
           </div>
 
           <div class="color-grid">
             <div class="field">
-              <label for="fg-hex">Culoare QR</label>
+              <label for="fg-hex">QR color</label>
               <div class="color-input-wrap">
-                <input id="fg-color" type="color" value="#1c1917" aria-label="Alege culoarea codului QR">
-                <input id="fg-hex" type="text" value="#1c1917" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Cod hex culoare QR">
+                <input id="fg-color" type="color" value="#1c1917" aria-label="Choose QR code color">
+                <input id="fg-hex" type="text" value="#1c1917" maxlength="7" autocomplete="off" spellcheck="false" aria-label="QR code hex color">
               </div>
             </div>
             <div class="field">
-              <label for="bg-hex">Culoare fundal</label>
+              <label for="bg-hex">Background color</label>
               <div class="color-input-wrap">
-                <input id="bg-color" type="color" value="#ffffff" aria-label="Alege culoarea de fundal">
-                <input id="bg-hex" type="text" value="#ffffff" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Cod hex culoare fundal">
+                <input id="bg-color" type="color" value="#ffffff" aria-label="Choose background color">
+                <input id="bg-hex" type="text" value="#ffffff" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Background hex color">
               </div>
             </div>
           </div>
 
           <div class="field-row">
             <div class="field">
-              <label for="ec-level">Corecție erori</label>
+              <label for="ec-level">Error correction</label>
               <select id="ec-level">
                 <option value="L">L — 7% (compact)</option>
                 <option value="M" selected>M — 15% (standard)</option>
-                <option value="Q">Q — 25% (ridicat)</option>
-                <option value="H">H — 30% (maxim)</option>
+                <option value="Q">Q — 25% (high)</option>
+                <option value="H">H — 30% (maximum)</option>
               </select>
             </div>
             <div class="field">
-              <label for="export-size">Dimensiune export</label>
+              <label for="export-size">Export size</label>
               <select id="export-size">
                 <option value="512">512 × 512 px</option>
                 <option value="1024" selected>1024 × 1024 px</option>
@@ -200,25 +227,25 @@
 
           <div class="field">
             <div class="range-head">
-              <label for="qr-margin">Margine liberă (quiet zone)</label>
-              <span id="margin-value" class="range-value">4 module</span>
+              <label for="qr-margin">Quiet zone (margin)</label>
+              <span id="margin-value" class="range-value">4 modules</span>
             </div>
             <input id="qr-margin" type="range" min="0" max="8" step="1" value="4">
           </div>
 
           <label class="toggle-row" for="contrast-toggle">
             <input id="contrast-toggle" type="checkbox" checked>
-            <span>Verifică contrastul de scanare</span>
+            <span>Check scan contrast</span>
           </label>
         </div>
       </section>
 
-      <aside id="preview-section" class="preview-column" aria-label="Previzualizare și descărcare cod QR">
+      <aside id="preview-section" class="preview-column" aria-label="QR code preview and download">
         <div class="card preview-card">
-          <p class="step-label">Previzualizare</p>
+          <p class="step-label">Preview</p>
 
           <div class="qr-stage">
-            <canvas id="qr-canvas" width="320" height="320" role="img" aria-label="Cod QR generat"></canvas>
+            <canvas id="qr-canvas" width="320" height="320" role="img" aria-label="Generated QR code"></canvas>
             <div id="qr-fallback" class="qr-fallback" hidden></div>
           </div>
 
@@ -226,19 +253,19 @@
 
           <div class="payload-box">
             <div class="payload-head">
-              <span class="payload-label">Conținut codificat</span>
-              <button id="copy-payload-btn" class="btn btn-ghost btn-compact" type="button">Copiază textul</button>
+              <span class="payload-label">Encoded content</span>
+              <button id="copy-payload-btn" class="btn btn-ghost btn-compact" type="button">Copy text</button>
             </div>
             <code id="payload-preview" class="payload-code">—</code>
           </div>
 
           <div class="export-actions">
-            <button id="download-png-btn" class="btn btn-primary" type="button">Descarcă PNG (1024px)</button>
+            <button id="download-png-btn" class="btn btn-primary" type="button">Download PNG (1024px)</button>
             <div class="action-row">
-              <button id="download-svg-btn" class="btn btn-secondary" type="button">Descarcă SVG</button>
-              <button id="copy-image-btn" class="btn btn-secondary" type="button">Copiază imaginea</button>
+              <button id="download-svg-btn" class="btn btn-secondary" type="button">Download SVG</button>
+              <button id="copy-image-btn" class="btn btn-secondary" type="button">Copy image</button>
             </div>
-            <button id="save-history-btn" class="btn btn-ghost" type="button">Salvează în istoric</button>
+            <button id="save-history-btn" class="btn btn-ghost" type="button">Save to history</button>
           </div>
 
           <p id="action-status" class="action-status" role="status" aria-live="polite"></p>
@@ -246,40 +273,40 @@
       </aside>
     </div>
 
-    <aside class="ad-slot-wrapper" aria-label="Spațiu publicitar" hidden>
-      <span class="ad-slot-label">Reclamă</span>
+    <aside class="ad-slot-wrapper" aria-label="Advertisement" hidden>
+      <span class="ad-slot-label">Advertisement</span>
       <div class="ad-slot-box" id="ad-slot-main">
-        <!-- Lipește aici codul <ins> / scriptul bannerului de la rețeaua de reclame -->
-        <p class="ad-slot-placeholder">Spațiu rezervat pentru banner (320×100 / responsive)</p>
+        <!-- Paste your ad network <ins> / banner script here -->
+        <p class="ad-slot-placeholder">Reserved banner space (320×100 / responsive)</p>
       </div>
     </aside>
 
     <section id="history-section" class="card history-section" aria-labelledby="history-heading">
       <div class="history-header">
         <div class="history-title-wrap">
-          <h2 id="history-heading">Istoric recent</h2>
+          <h2 id="history-heading">Recent history</h2>
           <span id="history-count" class="count-pill">0 / 8</span>
         </div>
-        <button id="clear-history-btn" class="btn btn-ghost" type="button" hidden>Șterge tot</button>
+        <button id="clear-history-btn" class="btn btn-ghost" type="button" hidden>Clear all</button>
       </div>
-      <p id="history-empty" class="muted-note">Codurile descărcate sau salvate apar aici (maxim 8, stocate local în browser).</p>
+      <p id="history-empty" class="muted-note">Downloaded or saved QR codes appear here (up to 8, stored locally in your browser).</p>
       <ul id="history-list" class="history-grid"></ul>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Generare 100% locală în browser · fără cont, fără tracking.</p>
+      <p>100% browser-based QR generation · free, instant, no sign-up required.</p>
     </div>
   </footer>
 
-  <div id="mobile-qr-bar" class="mobile-qr-bar" aria-label="Acces rapid previzualizare QR">
+  <div id="mobile-qr-bar" class="mobile-qr-bar" aria-label="Quick QR preview bar">
     <div class="mobile-bar-info">
       <canvas id="qr-mini-canvas" width="40" height="40" aria-hidden="true"></canvas>
-      <span id="mobile-bar-status" class="mobile-bar-status">QR activ</span>
+      <span id="mobile-bar-status" class="mobile-bar-status">QR ready</span>
     </div>
     <div class="mobile-bar-actions">
-      <button id="mobile-jump-btn" class="btn btn-secondary btn-mobile" type="button">Vezi QR</button>
+      <button id="mobile-jump-btn" class="btn btn-secondary btn-mobile" type="button">View QR</button>
       <button id="mobile-png-btn" class="btn btn-primary btn-mobile" type="button">PNG</button>
     </div>
   </div>
